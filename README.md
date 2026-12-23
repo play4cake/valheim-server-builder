@@ -68,6 +68,12 @@ polished mod. Read [Limits](#en-limits) before you use it.
 
 ## 🔨 Build and install
 
+**Ready zip.** Every [release](https://github.com/play4cake/valheim-server-builder/releases/latest) has
+`play4cake-P4CBuilder-<version>.zip` and its `.sha256`. Check it with `sha256sum -c play4cake-P4CBuilder-*.zip.sha256`
+and go to the install step below. The build is reproducible, so building it yourself gives the same zip.
+
+**Build it yourself:**
+
 ```bash
 mkdir -p ~/vsb-build/ref
 # from your server folder:
@@ -78,8 +84,11 @@ bash build.sh ~/vsb-build          # CONTAINER_ENGINE=docker bash build.sh ~/vsb
 
 Use a separate folder: `build.sh` refuses a folder with other files in it. The result is
 `~/vsb-build/dist/play4cake-P4CBuilder-0.1.1.zip`, laid out like a Thunderstore package
-(`manifest.json` + `plugins/P4CBuilder.dll`). Stop the server, unpack the zip into
-`BepInEx/plugins/play4cake-P4CBuilder/` and start it again. You should see this line in `BepInEx/LogOutput.log`:
+(`manifest.json` + `plugins/P4CBuilder.dll`).
+
+**Install.** Stop the server, unpack the zip into
+`BepInEx/plugins/play4cake-P4CBuilder/` (`unzip play4cake-P4CBuilder-*.zip -d BepInEx/plugins/play4cake-P4CBuilder`;
+the DLL ends up in its `plugins/` subfolder, BepInEx finds it there) and start it again. You should see this line in `BepInEx/LogOutput.log`:
 
 ```
 P4C-BUILD start version=0.1.1 dir=.../BepInEx/config/p4c-builder
@@ -260,6 +269,13 @@ The plugin takes no commands from players or from the network (it only reads sig
 
 ## 🔨 Сборка и установка
 
+**Готовый zip.** В каждом [релизе](https://github.com/play4cake/valheim-server-builder/releases/latest) лежат
+`play4cake-P4CBuilder-<версия>.zip` и его `.sha256`. Проверьте его командой
+`sha256sum -c play4cake-P4CBuilder-*.zip.sha256` и переходите к установке ниже. Сборка воспроизводимая: собрав сами,
+вы получите тот же zip.
+
+**Собрать самому:**
+
 ```bash
 mkdir -p ~/vsb-build/ref
 # из папки сервера:
@@ -270,8 +286,11 @@ bash build.sh ~/vsb-build          # для docker: CONTAINER_ENGINE=docker bash
 
 Папка должна быть отдельной: в папку с другими файлами `build.sh` собирать откажется. Получится
 `~/vsb-build/dist/play4cake-P4CBuilder-0.1.1.zip` с раскладкой как у пакета Thunderstore
-(`manifest.json` + `plugins/P4CBuilder.dll`). Остановите сервер, распакуйте архив в
-`BepInEx/plugins/play4cake-P4CBuilder/` и запустите снова. В `BepInEx/LogOutput.log` появится строка:
+(`manifest.json` + `plugins/P4CBuilder.dll`).
+
+**Установка.** Остановите сервер, распакуйте архив в
+`BepInEx/plugins/play4cake-P4CBuilder/` (`unzip play4cake-P4CBuilder-*.zip -d BepInEx/plugins/play4cake-P4CBuilder`;
+DLL окажется в подпапке `plugins/`, BepInEx найдёт её и там) и запустите снова. В `BepInEx/LogOutput.log` появится строка:
 
 ```
 P4C-BUILD start version=0.1.1 dir=.../BepInEx/config/p4c-builder
