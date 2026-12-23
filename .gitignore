@@ -1,0 +1,13 @@
+# build output and game files - never commit them
+bin/
+obj/
+out/
+dist/
+nuget/
+ref/
+*.zip
+*.dll
+*.pdb
+*.bak
+*.swp
+*~

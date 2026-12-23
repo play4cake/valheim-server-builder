@@ -1,0 +1,7 @@
+{
+  "name": "P4CBuilder",
+  "version_number": "0.1.1",
+  "website_url": "https://github.com/play4cake/valheim-server-builder",
+  "description": "Server-side builder: places prepared buildings into the live world, levels terrain, with undo journal",
+  "dependencies": ["denikson-BepInExPack_Valheim-5.4.2360"]
+}

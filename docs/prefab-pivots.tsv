@@ -1,0 +1,36 @@
+# Where the game puts the pivot of a piece, measured with op=dump on Valheim 1.0.32.
+# Useful when a plan comes from a 3D sketch that places each model by its BOTTOM:
+# add dy to y and drot to the rotation to get the plan line the game expects.
+#   walls, poles, logs - pivot in the centre (raise by half the height); floors - pivot = walking surface;
+#   4 m beam - snap point 0.25 above the pivot, so it sits with its centre on top of a pole;
+#   roof slopes, stairs, step ladder - rise towards local -z in the game, so a sketch rising to +z needs 180 degrees;
+#   ridges - pivot at the bottom, in the plane of the slopes: 45 degrees 0.75 lower, 26 degrees 0.25 lower;
+#   banners - pivot on the top bar (2.42 above the bottom), cloth along z, so 90 degrees.
+# prefab	dy	drot	note
+stone_wall_4x2	1	0	centre, 4x2x1 m
+stone_wall_2x1	0.5	0	centre
+stone_wall_1x1	0.5	0	centre (battlements)
+woodwall	1	0	centre
+wood_wall_half	0.5	0	centre
+wood_wall_log	0.25	0	log centre
+wood_wall_log_4x0.5	0.25	0	log centre
+wood_pole_log_4	2	0	centre
+wood_pole_log	1	0	centre
+darkwood_pole4	2	0	centre
+darkwood_beam4x4	-0.25	0	snap point 0.25 -> on top of a pole
+wood_floor	0.25	0	floor surface = top of the model
+stone_floor_2x2	0	0	1 m slab (-0.5..0.5): top matches
+darkwood_roof_45	1	180	centre, rises to -z
+darkwood_roof_top_45	-0.75	0	45 degree ridge: continues the slopes
+darkwood_roof	0	180	bottom of the slope, rises to -z
+wood_roof	0	180	bottom of the slope, rises to -z
+darkwood_roof_top	-0.25	0	26 degree ridge
+wood_roof_top	-0.25	0	26 degree ridge
+wood_stair	0	180	1 m up over 2 m towards -z
+stone_stair	0	180	1 m up over 2 m towards -z
+wood_stepladder	0	180	top towards -z, 2 m slant
+wood_fence_gate	1	0	centre (collider -1..1.3)
+piece_ArcheryTarget	1	0	centre (collider -1..1)
+piece_banner04	2.42	90	top bar, cloth along z
+piece_banner09	2.42	90	top bar, cloth along z
+itemstand	0.25	0	centre of the board
