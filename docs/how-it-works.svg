@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="830" viewBox="0 0 1260 830">
+  <!-- How P4C Builder 0.1.1 works: command file, steps of op=build, world records, the other operations (from P4CBuilder.cs) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#120f26"/><stop offset="0.6" stop-color="#1d1740"/><stop offset="1" stop-color="#2a2159"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2157"/><stop offset="1" stop-color="#1a1539"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4aa8ff"/><stop offset="1" stop-color="#9a5be0"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffa63d"/>
+    </linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#b9a8ff"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="135%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#05030f" flood-opacity="0.5"/>
+    </filter>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9d8fe6"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5ee38a"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ffb84d"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7cc4ff"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ff6f7d"/></marker>
+    
+  </defs>
+  <rect width="1260" height="830" rx="16" fill="url(#bg)"/>
+  <rect width="1260" height="830" rx="16" fill="url(#dots)" opacity="0.13"/>
+  <text x="40" y="48" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="26" fill="#ffffff" font-weight="bold" xml:space="preserve">How a command file becomes a building</text>
+  <rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#edge)"/>
+  <text x="40" y="84" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="14" fill="#a99be0" xml:space="preserve">P4C Builder runs inside the server · it looks into inbox/ every 2 s and does nothing without a command</text>
+  <rect x="20" y="100" width="290" height="510" rx="18" fill="#ffffff" fill-opacity="0.025" stroke="#b9a8ff" stroke-opacity="0.14"/>
+  <text x="36" y="126" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="13" fill="#7cc4ff" font-weight="bold" letter-spacing="1.5" xml:space="preserve">1 · COMMAND FILE</text>
+  <rect x="330" y="100" width="500" height="510" rx="18" fill="#ffffff" fill-opacity="0.025" stroke="#b9a8ff" stroke-opacity="0.14"/>
+  <text x="346" y="126" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="13" fill="#ffb27a" font-weight="bold" letter-spacing="1.5" xml:space="preserve">2 · op=build</text>
+  <rect x="850" y="100" width="390" height="510" rx="18" fill="#ffffff" fill-opacity="0.025" stroke="#b9a8ff" stroke-opacity="0.14"/>
+  <text x="866" y="126" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="13" fill="#5ee38a" font-weight="bold" letter-spacing="1.5" xml:space="preserve">3 · THE WORLD</text>
+  <path d="M165 304 V330" fill="none" stroke="#7cc4ff" stroke-width="2" marker-end="url(#ab)"/>
+  <path d="M165 408 V434" fill="none" stroke="#7cc4ff" stroke-width="2" marker-end="url(#ab)"/>
+  <path d="M294 473 H319 V170 H346" fill="none" stroke="#7cc4ff" stroke-width="2" marker-end="url(#ab)"/>
+  <rect x="36" y="140" width="258" height="164" rx="14" fill="#0e0b1f" stroke="#4aa8ff" stroke-width="2" filter="url(#sh)"/>
+  <text x="50" y="170" font-family="Noto Color Emoji, sans-serif" font-size="17">📝</text>
+  <text x="78" y="169" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="14" fill="#ffffff" font-weight="bold" xml:space="preserve">04-build.cmd</text>
+  <text x="54" y="194" font-family="DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="13" xml:space="preserve"><tspan fill="#a99be0">op=</tspan><tspan fill="#ffe08a">build</tspan></text>
+  <text x="54" y="215" font-family="DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="13" xml:space="preserve"><tspan fill="#a99be0">id=</tspan><tspan fill="#ffe08a">fort1</tspan></text>
+  <text x="54" y="236" font-family="DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="13" xml:space="preserve"><tspan fill="#a99be0">plan=</tspan><tspan fill="#ffe08a">fortress.tsv</tspan></text>
+  <text x="54" y="257" font-family="DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="13" xml:space="preserve"><tspan fill="#a99be0">sign=</tspan><tspan fill="#ffe08a">fort here</tspan></text>
+  <text x="54" y="278" font-family="DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="13" xml:space="preserve"><tspan fill="#a99be0">rate=</tspan><tspan fill="#ffe08a">40</tspan></text>
+  <rect x="36" y="332" width="258" height="76" rx="14" fill="url(#card)" stroke="#4aa8ff" stroke-width="2" filter="url(#sh)"/>
+  <text x="50" y="365" font-family="Noto Color Emoji, sans-serif" font-size="21">📥</text>
+  <text x="86" y="360" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="15" fill="#ffffff" font-weight="bold" xml:space="preserve">inbox/</text>
+  <text x="86" y="380" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">one at a time, by name</text>
+  <text x="86" y="398" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#ff6f7d" xml:space="preserve">file "cancel" stops a job</text>
+  <rect x="36" y="436" width="258" height="76" rx="14" fill="url(#card)" stroke="#4aa8ff" stroke-width="2" filter="url(#sh)"/>
+  <text x="50" y="469" font-family="Noto Color Emoji, sans-serif" font-size="21">📤</text>
+  <text x="86" y="464" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="15" fill="#ffffff" font-weight="bold" xml:space="preserve">done/</text>
+  <text x="86" y="484" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">the command moves here</text>
+  <text x="86" y="502" font-family="DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="12" fill="#ffe08a" xml:space="preserve">04-build.result.txt</text>
+  <text x="165" y="540" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12" fill="#a99be0" text-anchor="middle" xml:space="preserve">every line also goes to the</text>
+  <text x="165" y="557" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12" fill="#a99be0" text-anchor="middle" xml:space="preserve">BepInEx log: P4C-BUILD ...</text>
+  <rect x="348" y="140" width="464" height="54" rx="12" fill="url(#card)" stroke="#9a5be0" stroke-width="1.8" filter="url(#sh)"/>
+  <text x="362" y="175" font-family="Noto Color Emoji, sans-serif" font-size="20">📐</text>
+  <text x="400" y="163" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="14.5" fill="#ffffff" font-weight="bold" xml:space="preserve">Read plans/fortress.tsv</text>
+  <text x="400" y="182" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12" fill="#d9d2ff" xml:space="preserve">every prefab must exist in the game</text>
+  <rect x="348" y="206" width="464" height="54" rx="12" fill="url(#card)" stroke="#9a5be0" stroke-width="1.8" filter="url(#sh)"/>
+  <text x="362" y="241" font-family="Noto Color Emoji, sans-serif" font-size="20">🪧</text>
+  <text x="400" y="229" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="14.5" fill="#ffffff" font-weight="bold" xml:space="preserve">Find the sign</text>
+  <text x="400" y="248" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12" fill="#d9d2ff" xml:space="preserve">exactly one with this text: centre and turn</text>
+  <path d="M580 194 V205" fill="none" stroke="#9d8fe6" stroke-width="2" marker-end="url(#ap)"/>
+  <rect x="348" y="272" width="464" height="54" rx="12" fill="url(#card)" stroke="#ff6f7d" stroke-width="1.8" filter="url(#sh)"/>
+  <text x="362" y="307" font-family="Noto Color Emoji, sans-serif" font-size="20">🛑</text>
+  <text x="400" y="295" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="14.5" fill="#ffffff" font-weight="bold" xml:space="preserve">Check the site</text>
+  <text x="400" y="314" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12" fill="#d9d2ff" xml:space="preserve">no-build places, player pieces, an earlier build</text>
+  <path d="M580 260 V271" fill="none" stroke="#9d8fe6" stroke-width="2" marker-end="url(#ap)"/>
+  <rect x="348" y="338" width="464" height="54" rx="12" fill="url(#card)" stroke="#ffb84d" stroke-width="1.8" filter="url(#sh)"/>
+  <text x="362" y="373" font-family="Noto Color Emoji, sans-serif" font-size="20">📓</text>
+  <text x="400" y="361" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="14.5" fill="#ffffff" font-weight="bold" xml:space="preserve">Open journal/fort1.txt</text>
+  <text x="400" y="380" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12" fill="#d9d2ff" xml:space="preserve">cleared objects, terrain and pieces go there</text>
+  <path d="M580 326 V337" fill="none" stroke="#9d8fe6" stroke-width="2" marker-end="url(#ap)"/>
+  <rect x="348" y="404" width="464" height="54" rx="12" fill="url(#card)" stroke="#5ee38a" stroke-width="1.8" filter="url(#sh)"/>
+  <text x="362" y="439" font-family="Noto Color Emoji, sans-serif" font-size="20">🌲</text>
+  <text x="400" y="427" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="14.5" fill="#ffffff" font-weight="bold" xml:space="preserve">Clear trees, rocks, pickables</text>
+  <text x="400" y="446" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12" fill="#d9d2ff" xml:space="preserve">V lines in the journal</text>
+  <path d="M580 392 V403" fill="none" stroke="#9d8fe6" stroke-width="2" marker-end="url(#ap)"/>
+  <rect x="348" y="470" width="464" height="54" rx="12" fill="url(#card)" stroke="#5ee38a" stroke-width="1.8" filter="url(#sh)"/>
+  <text x="362" y="505" font-family="Noto Color Emoji, sans-serif" font-size="20">⛰</text>
+  <text x="400" y="493" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="14.5" fill="#ffffff" font-weight="bold" xml:space="preserve">Level and paint the ground</text>
+  <text x="400" y="512" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12" fill="#d9d2ff" xml:space="preserve">at most 8 m, smooth slope · T lines</text>
+  <path d="M580 458 V469" fill="none" stroke="#9d8fe6" stroke-width="2" marker-end="url(#ap)"/>
+  <rect x="348" y="536" width="464" height="54" rx="12" fill="url(#card)" stroke="#5ee38a" stroke-width="1.8" filter="url(#sh)"/>
+  <text x="362" y="571" font-family="Noto Color Emoji, sans-serif" font-size="20">🧱</text>
+  <text x="400" y="559" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="14.5" fill="#ffffff" font-weight="bold" xml:space="preserve">Place the pieces</text>
+  <text x="400" y="578" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12" fill="#d9d2ff" xml:space="preserve">bottom to top, rate= per second · P lines</text>
+  <path d="M580 524 V535" fill="none" stroke="#9d8fe6" stroke-width="2" marker-end="url(#ap)"/>
+  <rect x="690" y="146" width="112" height="20" rx="10" fill="#3a1626" stroke="#ff6f7d"/>
+  <text x="746" y="160" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="11.5" fill="#ffc2ca" font-weight="bold" text-anchor="middle" xml:space="preserve">error= → stop</text>
+  <rect x="690" y="212" width="112" height="20" rx="10" fill="#3a1626" stroke="#ff6f7d"/>
+  <text x="746" y="226" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="11.5" fill="#ffc2ca" font-weight="bold" text-anchor="middle" xml:space="preserve">error= → stop</text>
+  <rect x="690" y="278" width="112" height="20" rx="10" fill="#3a1626" stroke="#ff6f7d"/>
+  <text x="746" y="292" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="11.5" fill="#ffc2ca" font-weight="bold" text-anchor="middle" xml:space="preserve">error= → stop</text>
+  <path d="M812 431 H866" fill="none" stroke="#5ee38a" stroke-width="2" marker-end="url(#ag)"/>
+  <path d="M812 497 H866" fill="none" stroke="#5ee38a" stroke-width="2" marker-end="url(#ag)"/>
+  <path d="M812 563 H838 V530 H866" fill="none" stroke="#5ee38a" stroke-width="2" marker-end="url(#ag)"/>
+  <rect x="868" y="140" width="354" height="138" rx="14" fill="url(#card)" stroke="#26A5E4" stroke-width="2" filter="url(#sh)"/>
+  <text x="882" y="173" font-family="Noto Color Emoji, sans-serif" font-size="21">🎮</text>
+  <text x="918" y="168" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="15" fill="#ffffff" font-weight="bold" xml:space="preserve">Players who come near</text>
+  <text x="918" y="189" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">their game creates the objects from</text>
+  <text x="918" y="208" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">the records and computes the support:</text>
+  <text x="918" y="227" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">a piece with nothing under it falls down</text>
+  <text x="918" y="246" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#5ee38a" xml:space="preserve">no plugin needed on the client</text>
+  <path d="M1045 398 V282" fill="none" stroke="#7cc4ff" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="1058" y="345" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12" fill="#7cc4ff" font-weight="bold" xml:space="preserve">the usual server sync</text>
+  <rect x="868" y="400" width="354" height="194" rx="14" fill="url(#card)" stroke="#5ee38a" stroke-width="2" filter="url(#sh)"/>
+  <text x="882" y="433" font-family="Noto Color Emoji, sans-serif" font-size="21">🌍</text>
+  <text x="918" y="428" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="15" fill="#ffffff" font-weight="bold" xml:space="preserve">World records (ZDO)</text>
+  <text x="918" y="449" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">written directly, no zones loaded,</text>
+  <text x="918" y="468" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">works with nobody online</text>
+  <text x="918" y="487" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve"></text>
+  <text x="918" y="506" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">trees and rocks: removed</text>
+  <text x="918" y="525" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">TerrainComp of each 64×64 m zone: changed</text>
+  <text x="918" y="544" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">new pieces with the tag</text>
+  <text x="918" y="563" font-family="DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="12" fill="#ffe08a" xml:space="preserve">p4c_build=fort1</text>
+  <rect x="20" y="628" width="1220" height="182" rx="18" fill="#ffffff" fill-opacity="0.025" stroke="#b9a8ff" stroke-opacity="0.14"/>
+  <text x="36" y="654" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="13" fill="#c9b8ff" font-weight="bold" letter-spacing="1.5" xml:space="preserve">THE OTHER COMMANDS</text>
+  <rect x="36" y="668" width="284" height="122" rx="14" fill="url(#card)" stroke="#7cc4ff" stroke-width="2" filter="url(#sh)"/>
+  <text x="50" y="701" font-family="Noto Color Emoji, sans-serif" font-size="21">🪧</text>
+  <text x="86" y="696" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="15" fill="#ffffff" font-weight="bold" xml:space="preserve">op=signs</text>
+  <text x="86" y="717" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">every sign: position,</text>
+  <text x="86" y="736" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">rotation, text</text>
+  <text x="86" y="755" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#5ee38a" xml:space="preserve">changes nothing</text>
+  <rect x="336" y="668" width="284" height="122" rx="14" fill="url(#card)" stroke="#7cc4ff" stroke-width="2" filter="url(#sh)"/>
+  <text x="350" y="701" font-family="Noto Color Emoji, sans-serif" font-size="21">🔭</text>
+  <text x="386" y="696" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="15" fill="#ffffff" font-weight="bold" xml:space="preserve">op=probe</text>
+  <text x="386" y="717" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">ground, water, 8 m limit,</text>
+  <text x="386" y="736" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">what stands on the site</text>
+  <text x="386" y="755" font-family="DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="12" fill="#ffe08a" xml:space="preserve">out/&lt;name&gt;.heights.tsv</text>
+  <rect x="636" y="668" width="284" height="122" rx="14" fill="url(#card)" stroke="#7cc4ff" stroke-width="2" filter="url(#sh)"/>
+  <text x="650" y="701" font-family="Noto Color Emoji, sans-serif" font-size="21">📏</text>
+  <text x="686" y="696" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="15" fill="#ffffff" font-weight="bold" xml:space="preserve">op=dump</text>
+  <text x="686" y="717" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">colliders and snap points</text>
+  <text x="686" y="736" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">of prefabs</text>
+  <text x="686" y="755" font-family="DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="12" fill="#ffe08a" xml:space="preserve">out/&lt;name&gt;.dump.tsv</text>
+  <rect x="936" y="668" width="284" height="122" rx="14" fill="url(#card)" stroke="#ffb84d" stroke-width="2" filter="url(#sh)"/>
+  <text x="950" y="701" font-family="Noto Color Emoji, sans-serif" font-size="21">↩️</text>
+  <text x="986" y="696" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="15" fill="#ffffff" font-weight="bold" xml:space="preserve">op=undo</text>
+  <text x="986" y="717" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">removes pieces with the tag,</text>
+  <text x="986" y="736" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#d9d2ff" xml:space="preserve">restores terrain by T lines</text>
+  <text x="986" y="755" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="12.5" fill="#ffb84d" xml:space="preserve">trees do not come back</text>
+</svg>

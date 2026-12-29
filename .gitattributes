@@ -4,6 +4,8 @@
 *.cs text eol=lf
 *.tsv text eol=lf
 *.cmd text eol=lf
+*.svg text eol=lf
+*.png binary
 *.zip binary
 *.dll binary
 *.cmd linguist-language=INI
