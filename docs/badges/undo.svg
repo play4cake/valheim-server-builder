@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="20" viewBox="0 0 112 20" role="img" aria-label="Every build can be undone from its journal">
+  <title>Every build can be undone from its journal</title>
+  <rect width="22" height="20" fill="#231b4a"/>
+  <rect x="22" width="90" height="20" fill="#b0632a"/>
+  <path d="M7 5 L4.5 8 L7.5 10.4 M5 8 H12.5 A3.6 3.6 0 0 1 12.5 15.2 H8" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="67" y="14" font-family="DejaVu Sans, Verdana, Noto Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" textLength="76" lengthAdjust="spacingAndGlyphs">undo journal</text>
+</svg>

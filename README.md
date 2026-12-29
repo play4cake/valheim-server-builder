@@ -1,11 +1,16 @@
+<p align="center"><img src="docs/banner.png" alt="valheim-server-builder" width="100%"></p>
+
 <p align="center"><a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Valheim-server%20plugin-2fa37a?logo=steam&logoColor=white" alt="Valheim server plugin">
-  <img src="https://img.shields.io/badge/BepInEx-5-6b7280" alt="BepInEx 5">
-  <img src="https://img.shields.io/badge/C%23-.NET%20Framework%204.7.2-512BD4?logo=dotnet&logoColor=white" alt="C#">
-  <img src="https://img.shields.io/badge/languages-EN%20%7C%20RU-4b5563" alt="English and Russian">
-  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
+  <a href="https://github.com/play4cake/valheim-server-builder/releases"><img src="https://img.shields.io/github/v/release/play4cake/valheim-server-builder?style=flat-square&amp;color=7cc4ff&amp;labelColor=231b4a" alt="Release"></a>
+  <a href="https://github.com/play4cake/valheim-server-builder/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/play4cake/valheim-server-builder/ci.yml?branch=main&amp;label=CI&amp;style=flat-square&amp;labelColor=231b4a" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/play4cake/valheim-server-builder?style=flat-square&amp;color=a99be0&amp;labelColor=231b4a" alt="License: MIT"></a>
+  <img src="docs/badges/valheim-server.svg" alt="Valheim server plugin">
+  <img src="docs/badges/bepinex.svg" alt="BepInEx 5">
+  <img src="docs/badges/dotnet.svg" alt="C#, .NET Framework 4.7.2">
+  <img src="docs/badges/undo.svg" alt="Every build can be undone from its journal">
+  <img src="docs/badges/languages.svg" alt="English and Russian">
 </p>
 
 <a id="contents"></a>
@@ -36,6 +41,8 @@ levels and paints the ground, and keeps a journal, so the whole build can be und
 It was written for one fortress on our own server. It works, but it is a small tool for server admins, not a
 polished mod. Read [Limits](#en-limits) before you use it.
 
+<p align="center"><img src="docs/fortress-iso.png" alt="Isometric drawing of the example fortress: walls with six towers, a hall, a forge, a kitchen, a windmill and a barn" width="100%"><br><sub>The example fortress, drawn from <a href="examples/fortress.tsv">examples/fortress.tsv</a> with simplified blocks. This is not a game screenshot: in the game about 116 stone pieces at the top fell down, see <a href="#en-limits">Limits</a>.</sub></p>
+
 <a id="en-what"></a>
 
 ## ✨ What it does
@@ -53,6 +60,8 @@ polished mod. Read [Limits](#en-limits) before you use it.
 - **Safety checks before any change**: it refuses areas where building is forbidden, player buildings (unless you
   give `force=1`), earlier builds that weren't undone, and terrain in an old format.
 - Does nothing until a command file appears. It doesn't patch the game, opens no ports and adds no chat commands.
+
+<p align="center"><img src="docs/site-levelling.png" alt="Cut through a site: the yard is levelled to the height of the sign, a smooth slope around it, a hill higher than 8 m leaves a bump" width="100%"><br><sub>How the ground is levelled. The hills are made up, the curves follow the formula in the code.</sub></p>
 
 <a id="en-need"></a>
 
@@ -132,9 +141,13 @@ The plugin creates `inbox/`, `done/`, `journal/`, `plans/` and `out/` inside tha
 
 To stop a running job, create an empty file `inbox/cancel`.
 
+<p align="center"><img src="docs/terminal-build.svg" alt="Animated terminal: a survey of the site, the build of 1941 pieces and the undo, each started by copying a command file" width="90%"><br><sub>Survey, build and undo through command files. Example data. A still frame: <a href="docs/terminal-build.png">terminal-build.png</a>.</sub></p>
+
 <a id="en-commands"></a>
 
 ## 📋 Commands
+
+<p align="center"><img src="docs/how-it-works.png" alt="Diagram: a command file goes through inbox and done, op=build checks the site, writes the journal and changes the world records, players get them from the server; below are signs, probe, dump and undo" width="100%"></p>
 
 A command is a text file `inbox/<name>.cmd` with `key=value` lines. A line starting with `#` is a comment. Files are
 taken one at a time, in name order. The result goes to `done/<name>.result.txt` and to the BepInEx log, in lines
@@ -190,6 +203,8 @@ wood_floor        -6   4.25 -2   90
   with `op=dump`.
 - Every prefab name must exist in the game. Otherwise the build stops before it changes anything.
 
+<p align="center"><img src="docs/fortress-plan.png" alt="Top view of the example fortress in plan coordinates with the sign in the centre, the yard, the slope and twelve numbered places" width="100%"><br><sub>The example plan from above, with the yard and the slope of <a href="examples/commands/04-build.cmd">04-build.cmd</a>.</sub></p>
+
 <a id="en-limits"></a>
 
 ## ⚠️ Limits
@@ -238,6 +253,8 @@ The plugin takes no commands from players or from the network (it only reads sig
 Плагин написан ради одной крепости на нашем сервере. Он работает, но это небольшой инструмент для админа сервера,
 а не готовый мод. Перед использованием прочитайте [ограничения](#ru-limits).
 
+<p align="center"><img src="docs/fortress-iso.png" alt="Изометрический рисунок крепости из примера: стены с шестью башнями, зал, кузница, кухня, мельница и сарай" width="100%"><br><sub>Крепость из примера, нарисована по <a href="examples/fortress.tsv">examples/fortress.tsv</a> упрощёнными блоками. Это не скриншот игры: в игре около 116 каменных деталей наверху обвалилось, см. <a href="#ru-limits">ограничения</a>.</sub></p>
+
 <a id="ru-what"></a>
 
 ## ✨ Что умеет
@@ -255,6 +272,8 @@ The plugin takes no commands from players or from the network (it only reads sig
 - **Проверки до любых изменений**: плагин откажется строить там, где игра запрещает строить, поверх построек
   игроков (если не указать `force=1`), поверх прошлой стройки без отката и на земле старого формата.
 - Пока нет файла-команды, плагин ничего не делает. Он не патчит игру, не открывает порты и не добавляет команд в чат.
+
+<p align="center"><img src="docs/site-levelling.png" alt="Разрез площадки: двор выровнен по высоте таблички, вокруг плавный скат, от холма выше 8 м остаётся бугор" width="100%"><br><sub>Как выравнивается земля. Холмы вымышленные, кривые посчитаны по формуле из кода.</sub></p>
 
 <a id="ru-need"></a>
 
@@ -318,9 +337,13 @@ P4C-BUILD start version=0.1.1 dir=.../BepInEx/config/p4c-builder
 
 Остановить текущую работу: создайте пустой файл `inbox/cancel`.
 
+<p align="center"><img src="docs/terminal-build.svg" alt="Анимированный терминал: разведка площадки, стройка на 1941 деталь и откат, каждая команда — скопированный файл" width="90%"><br><sub>Разведка, стройка и откат через файлы-команды. Данные — пример. Статичный кадр: <a href="docs/terminal-build.png">terminal-build.png</a>.</sub></p>
+
 <a id="ru-commands"></a>
 
 ## 📋 Команды
+
+<p align="center"><img src="docs/how-it-works.png" alt="Схема: файл-команда проходит inbox и done, op=build проверяет площадку, ведёт журнал и меняет записи мира, игроки получают их от сервера; ниже signs, probe, dump и undo" width="100%"></p>
 
 Команда — текстовый файл `inbox/<имя>.cmd` со строками `ключ=значение`. Строка с `#` в начале — комментарий. Файлы
 берутся по одному, по порядку имён. Ответ пишется в `done/<имя>.result.txt` и в лог BepInEx, в строки
@@ -374,6 +397,8 @@ wood_floor        -6   4.25 -2   90
 - `x y z` — это **точка детали** в игре, и она не всегда внизу: у стен она в центре, у пола — на поверхности.
   Поправки для частых деталей, снятые через `op=dump`, — в [`docs/prefab-pivots.tsv`](docs/prefab-pivots.tsv).
 - Каждый префаб должен быть в игре. Иначе стройка остановится, ничего не изменив.
+
+<p align="center"><img src="docs/fortress-plan.png" alt="Вид сверху на крепость из примера в координатах плана: табличка в центре, двор, скат и двенадцать пронумерованных мест" width="100%"><br><sub>План из примера сверху: двор и скат — как в <a href="examples/commands/04-build.cmd">04-build.cmd</a>.</sub></p>
 
 <a id="ru-limits"></a>
 

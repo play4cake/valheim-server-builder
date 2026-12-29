@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="94" height="20" viewBox="0 0 94 20" role="img" aria-label="BepInEx 5">
+  <title>BepInEx 5</title>
+  <rect width="22" height="20" fill="#231b4a"/>
+  <rect x="22" width="72" height="20" fill="#6b7280"/>
+  <path d="M8 4 V8 M14 4 V8 M5.8 8 H16.2 V10 A5.2 4 0 0 1 5.8 10 Z M11 13.6 V17" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="58" y="14" font-family="DejaVu Sans, Verdana, Noto Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" textLength="58" lengthAdjust="spacingAndGlyphs">BepInEx 5</text>
+</svg>

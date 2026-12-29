@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="676" viewBox="0 0 1000 676">
+  <!-- Animated terminal: probe, build and undo through command files. Lines as P4CBuilder.cs 0.1.1 writes them; the numbers of the site are the example of the README ("..." = left out), the rest are examples. Default and prefers-reduced-motion = the last frame -->
+  <style>
+    .cover { transform: translate(0px, 600px); }
+    .fin { opacity: 1; }
+    .t0 { transform: translate(665.8px, 0px); }
+    .c0 { opacity: 0; }
+    .t1 { transform: translate(295.0px, 0px); }
+    .c1 { opacity: 0; }
+    .t2 { transform: translate(657.4px, 0px); }
+    .c2 { opacity: 0; }
+    .t3 { transform: translate(682.7px, 0px); }
+    .c3 { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .cover { animation: cover 27s step-end infinite; }
+      .fin { animation: fin 27s step-end infinite; }
+      .blink { animation: blink 1s step-end infinite; }
+      .t0 { animation: t0 27s linear infinite; }
+      .c0 { animation: c0 27s step-end infinite; }
+      .t1 { animation: t1 27s linear infinite; }
+      .c1 { animation: c1 27s step-end infinite; }
+      .t2 { animation: t2 27s linear infinite; }
+      .c2 { animation: c2 27s step-end infinite; }
+      .t3 { animation: t3 27s linear infinite; }
+      .c3 { animation: c3 27s step-end infinite; }
+    }
+    @keyframes cover { 0% { transform: translate(0px, 0px); } 2.96% { transform: translate(0px, 20px); } 19.44% { transform: translate(0px, 40px); } 27.97% { transform: translate(0px, 60px); } 28.79% { transform: translate(0px, 80px); } 29.60% { transform: translate(0px, 100px); } 30.41% { transform: translate(0px, 120px); } 31.23% { transform: translate(0px, 140px); } 32.04% { transform: translate(0px, 160px); } 32.86% { transform: translate(0px, 180px); } 33.67% { transform: translate(0px, 200px); } 34.49% { transform: translate(0px, 220px); } 41.23% { transform: translate(0px, 240px); } 51.79% { transform: translate(0px, 260px); } 52.60% { transform: translate(0px, 280px); } 53.41% { transform: translate(0px, 300px); } 54.23% { transform: translate(0px, 320px); } 55.04% { transform: translate(0px, 340px); } 55.86% { transform: translate(0px, 360px); } 56.67% { transform: translate(0px, 380px); } 57.49% { transform: translate(0px, 400px); } 58.30% { transform: translate(0px, 420px); } 59.12% { transform: translate(0px, 440px); } 59.93% { transform: translate(0px, 460px); } 60.75% { transform: translate(0px, 480px); } 67.49% { transform: translate(0px, 500px); } 78.04% { transform: translate(0px, 520px); } 78.86% { transform: translate(0px, 540px); } 79.67% { transform: translate(0px, 560px); } 80.49% { transform: translate(0px, 580px); } 81.30% { transform: translate(0px, 600px); } 100% { transform: translate(0px, 600px); } }
+    @keyframes fin { 0% { opacity: 0; } 81.30% { opacity: 1; } 100% { opacity: 1; } }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes t0 { 0%, 4.81% { transform: translate(0px, 0px); animation-timing-function: steps(78, end); } 12.22%, 100% { transform: translate(665.8px, 0px); } }
+    @keyframes c0 { 0% { opacity: 1; } 13.33% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes t1 { 0%, 21.30% { transform: translate(0px, 0px); animation-timing-function: steps(34, end); } 26.67%, 100% { transform: translate(295.0px, 0px); } }
+    @keyframes c1 { 0% { opacity: 1; } 27.79% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes t2 { 0%, 43.08% { transform: translate(0px, 0px); animation-timing-function: steps(77, end); } 50.49%, 100% { transform: translate(657.4px, 0px); } }
+    @keyframes c2 { 0% { opacity: 1; } 51.60% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes t3 { 0%, 69.34% { transform: translate(0px, 0px); animation-timing-function: steps(80, end); } 76.75%, 100% { transform: translate(682.7px, 0px); } }
+    @keyframes c3 { 0% { opacity: 1; } 77.86% { opacity: 0; } 100% { opacity: 0; } }
+  </style>
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2157"/><stop offset="1" stop-color="#1b1640"/></linearGradient>
+    <linearGradient id="tedge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9a5a"/><stop offset="0.5" stop-color="#9a5be0"/><stop offset="1" stop-color="#4aa8ff"/>
+    </linearGradient>
+    <clipPath id="win"><rect width="1000" height="676" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#win)">
+    <rect width="1000" height="676" fill="#0e0b1f"/>
+  <g font-family="DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="14" xml:space="preserve">
+    <text x="24" y="70"><tspan fill="#5ee38a" font-weight="bold">$</tspan> <tspan fill="#ffffff">cp ~/plans/fortress.tsv plans/ &amp;&amp; cp ~/commands/02-probe.cmd inbox/ &amp;&amp; sleep 3</tspan></text>
+    <text x="24" y="90"><tspan fill="#5ee38a" font-weight="bold">$</tspan> <tspan fill="#ffffff">head -n 9 done/02-probe.result.txt</tspan></text>
+    <text x="24" y="110" xml:space="preserve" style="white-space:pre"><tspan fill="#a99be0">job=</tspan><tspan fill="#ffe08a">02-probe</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">op=</tspan><tspan fill="#ffe08a">probe</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">started=</tspan><tspan fill="#ffe08a">2026-12-28T18:02:11Z</tspan></text>
+    <text x="24" y="130" xml:space="preserve" style="white-space:pre"><tspan fill="#a99be0">origin=</tspan><tspan fill="#ffe08a">173,37,553</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">yaw=</tspan><tspan fill="#ffe08a">270</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">sign_yaw=</tspan><tspan fill="#ffe08a">90</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">sign_creator_set=</tspan><tspan fill="#ffe08a">1</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">from=</tspan><tspan fill="#ffe08a">sign</tspan></text>
+    <text x="24" y="150" xml:space="preserve" style="white-space:pre"><tspan fill="#a99be0">zones=</tspan><tspan fill="#ffe08a">6</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">with_tc=</tspan><tspan fill="#ffe08a">0</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">duplicate_tc=</tspan><tspan fill="#ffe08a">0</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">bad_tc=</tspan><tspan fill="#ffe08a">0</tspan></text>
+    <text x="24" y="170" xml:space="preserve" style="white-space:pre"><tspan fill="#f1eeff">area</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">half=</tspan><tspan fill="#ffe08a">45x35</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">margin=</tspan><tspan fill="#ffe08a">8</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">vertices=</tspan><tspan fill="#ffe08a">6461</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">already_modified=</tspan><tspan fill="#ffe08a">0</tspan></text>
+    <text x="24" y="190" xml:space="preserve" style="white-space:pre"><tspan fill="#a99be0">level=</tspan><tspan fill="#ffe08a">37</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">water=</tspan><tspan fill="#ffe08a">30</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">level_above_water=</tspan><tspan fill="#ffe08a">7</tspan></text>
+    <text x="24" y="210" xml:space="preserve" style="white-space:pre"><tspan fill="#f1eeff">ground_vs_level</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">min=</tspan><tspan fill="#ffe08a">-5.871</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">max=</tspan><tspan fill="#ffe08a">7.292</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">mean=</tspan><tspan fill="#ffe08a">-0.109</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#d9d2ff">(minus = pit/water, plus = hump)</tspan></text>
+    <text x="24" y="230" xml:space="preserve" style="white-space:pre"><tspan fill="#f1eeff">under_water</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">vertices=</tspan><tspan fill="#ffe08a">0</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">max_depth=</tspan><tspan fill="#ffe08a">0</tspan></text>
+    <text x="24" y="250" xml:space="preserve" style="white-space:pre"><tspan fill="#f1eeff">beyond_8m</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">inside=</tspan><tspan fill="#ffe08a">0</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">ramp=</tspan><tspan fill="#ffe08a">0</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">(the</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">game</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">does</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">not</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">allow</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">raising/lowering</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">more</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">than</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">8</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">m</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">from</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">the</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">original</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">ground)</tspan></text>
+    <text x="24" y="270" xml:space="preserve" style="white-space:pre"><tspan fill="#a99be0">no_build_location=</tspan><tspan fill="#ffe08a">0</tspan></text>
+    <text x="24" y="290"><tspan fill="#5ee38a" font-weight="bold">$</tspan> <tspan fill="#ffffff">cp ~/commands/04-build.cmd inbox/ &amp;&amp; sleep 60 &amp;&amp; cat done/04-build.result.txt</tspan></text>
+    <text x="24" y="310" xml:space="preserve" style="white-space:pre"><tspan fill="#a99be0">job=</tspan><tspan fill="#ffe08a">04-build</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">op=</tspan><tspan fill="#ffe08a">build</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">started=</tspan><tspan fill="#ffe08a">2026-12-28T18:05:40Z</tspan></text>
+    <text x="24" y="330" xml:space="preserve" style="white-space:pre"><tspan fill="#a99be0">plan=</tspan><tspan fill="#ffe08a">fortress.tsv</tspan><tspan fill="#a99be0"> pieces=</tspan><tspan fill="#ffe08a" font-weight="bold">1941</tspan></text>
+    <text x="24" y="350" xml:space="preserve" style="white-space:pre"><tspan fill="#a99be0">origin=</tspan><tspan fill="#ffe08a">173,37,553</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">yaw=</tspan><tspan fill="#ffe08a">270</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">sign_yaw=</tspan><tspan fill="#ffe08a">90</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">sign_creator_set=</tspan><tspan fill="#ffe08a">1</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">from=</tspan><tspan fill="#ffe08a">sign</tspan></text>
+    <text x="24" y="370" xml:space="preserve" style="white-space:pre"><tspan fill="#a99be0">cleared=</tspan><tspan fill="#ffe08a">435</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">Beech_small2=</tspan><tspan fill="#ffe08a">111</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">...</tspan></text>
+    <text x="24" y="390" xml:space="preserve" style="white-space:pre"><tspan fill="#f1eeff">terrain</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">zones=</tspan><tspan fill="#ffe08a">6</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">leveled=</tspan><tspan fill="#ffe08a">9312</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">clamped_8m=</tspan><tspan fill="#ffe08a">0</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">painted=</tspan><tspan fill="#ffe08a">6624(dirt)</tspan></text>
+    <text x="24" y="410" xml:space="preserve" style="white-space:pre"><tspan fill="#f1eeff">progress</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">placed=</tspan><tspan fill="#ffe08a">200</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">of</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">1941</tspan></text>
+    <text x="24" y="430" xml:space="preserve" style="white-space:pre"><tspan fill="#a99be0">...</tspan></text>
+    <text x="24" y="450" xml:space="preserve" style="white-space:pre"><tspan fill="#f1eeff">progress</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">placed=</tspan><tspan fill="#ffe08a">1800</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">of</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">1941</tspan></text>
+    <text x="24" y="470" xml:space="preserve" style="white-space:pre"><tspan fill="#a99be0">placed=</tspan><tspan fill="#5ee38a" font-weight="bold">1941</tspan><tspan fill="#a99be0"> creator=</tspan><tspan fill="#ffe08a">sign</tspan></text>
+    <text x="24" y="490" xml:space="preserve" style="white-space:pre"><tspan fill="#a99be0">sign=</tspan><tspan fill="#ffe08a">removed</tspan></text>
+    <text x="24" y="510" xml:space="preserve" style="white-space:pre"><tspan fill="#5ee38a" font-weight="bold">done</tspan><tspan fill="#a99be0"> id=</tspan><tspan fill="#ffe08a">fort1</tspan><tspan fill="#a99be0"> journal=</tspan><tspan fill="#7cc4ff">journal/fort1.txt</tspan></text>
+    <text x="24" y="530" xml:space="preserve" style="white-space:pre"><tspan fill="#a99be0">finished=</tspan><tspan fill="#ffe08a">2026-12-28T18:06:31Z</tspan></text>
+    <text x="24" y="550"><tspan fill="#5ee38a" font-weight="bold">$</tspan> <tspan fill="#ffffff">cp ~/commands/05-undo.cmd inbox/ &amp;&amp; sleep 5 &amp;&amp; tail -n 4 done/05-undo.result.txt</tspan></text>
+    <text x="24" y="570" xml:space="preserve" style="white-space:pre"><tspan fill="#f1eeff">removed</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">pieces=</tspan><tspan fill="#ffe08a">1941</tspan></text>
+    <text x="24" y="590" xml:space="preserve" style="white-space:pre"><tspan fill="#f1eeff">terrain</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">restored=</tspan><tspan fill="#ffe08a">0</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#a99be0">removed=</tspan><tspan fill="#ffe08a">6</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">(cleared</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">trees</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">and</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">rocks</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">are</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">not</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">brought</tspan><tspan fill="#d9d2ff"> </tspan><tspan fill="#f1eeff">back)</tspan></text>
+    <text x="24" y="610" xml:space="preserve" style="white-space:pre"><tspan fill="#5ee38a" font-weight="bold">done undo</tspan><tspan fill="#a99be0"> id=</tspan><tspan fill="#ffe08a">fort1</tspan></text>
+    <text x="24" y="630" xml:space="preserve" style="white-space:pre"><tspan fill="#a99be0">finished=</tspan><tspan fill="#ffe08a">2026-12-28T18:20:07Z</tspan></text>
+    <text x="24" y="650"><tspan fill="#5ee38a" font-weight="bold">$</tspan> <tspan fill="#ffffff"></tspan></text>
+  </g>
+    <g class="t0"><rect x="39.9" y="56" width="1000" height="19" fill="#0e0b1f"/><g class="c0"><rect class="blink" x="40.9" y="57" width="8.4" height="17" fill="#c9b8ff"/></g></g>
+    <g class="t1"><rect x="39.9" y="76" width="1000" height="19" fill="#0e0b1f"/><g class="c1"><rect class="blink" x="40.9" y="77" width="8.4" height="17" fill="#c9b8ff"/></g></g>
+    <g class="t2"><rect x="39.9" y="276" width="1000" height="19" fill="#0e0b1f"/><g class="c2"><rect class="blink" x="40.9" y="277" width="8.4" height="17" fill="#c9b8ff"/></g></g>
+    <g class="t3"><rect x="39.9" y="536" width="1000" height="19" fill="#0e0b1f"/><g class="c3"><rect class="blink" x="40.9" y="537" width="8.4" height="17" fill="#c9b8ff"/></g></g>
+    <g class="fin"><rect class="blink" x="40.9" y="637" width="8.4" height="17" fill="#c9b8ff"/></g>
+    <rect class="cover" x="0" y="55" width="1000" height="716" fill="#0e0b1f"/>
+    <rect width="1000" height="40" fill="url(#bar)"/>
+    <rect y="40" width="1000" height="1" fill="#3a2f72"/>
+  </g>
+  <circle cx="22" cy="20" r="6.5" fill="#ff5f57"/><circle cx="42" cy="20" r="6.5" fill="#febc2e"/><circle cx="62" cy="20" r="6.5" fill="#28c840"/>
+  <text x="500" y="25" text-anchor="middle" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="13" fill="#a99be0">valheim@server-1: BepInEx/config/p4c-builder</text>
+  <rect x="843" y="10" width="143" height="20" rx="10" fill="#120f26" stroke="#9a5be0" stroke-opacity="0.6"/>
+  <text x="914.4" y="24" text-anchor="middle" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="11" fill="#d9d2ff">P4C Builder 0.1.1</text>
+  <rect x="1" y="1" width="998" height="674" rx="13" fill="none" stroke="url(#tedge)" stroke-opacity="0.55" stroke-width="2"/>
+</svg>

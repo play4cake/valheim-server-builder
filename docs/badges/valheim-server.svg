@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="20" viewBox="0 0 124 20" role="img" aria-label="Plugin for a Valheim dedicated server">
+  <title>Plugin for a Valheim dedicated server</title>
+  <rect width="22" height="20" fill="#231b4a"/>
+  <rect x="22" width="102" height="20" fill="#2f8f6b"/>
+  <path d="M4.5 5 H17.5 V11 H4.5 Z M11 11 V16" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 8 H15" stroke="#ffe08a" stroke-width="1.4"/>
+  <text x="73" y="14" font-family="DejaVu Sans, Verdana, Noto Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" textLength="88" lengthAdjust="spacingAndGlyphs">Valheim server</text>
+</svg>
