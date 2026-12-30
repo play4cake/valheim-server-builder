@@ -4,6 +4,7 @@
 
 - README: banner, local badges, a diagram of the command flow, a terminal example and drawings of the example fortress
   (`docs/`, rendered by `tools/render-images.sh`).
+- README: the English and Russian parts have the same content, no comments inside code blocks.
 
 ## 0.1.1 — 2026-12-24
 
