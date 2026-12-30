@@ -81,14 +81,24 @@ polished mod. Read [Limits](#en-limits) before you use it.
 `play4cake-P4CBuilder-<version>.zip` and its `.sha256`. Check it with `sha256sum -c play4cake-P4CBuilder-*.zip.sha256`
 and go to the install step below. The build is reproducible, so building it yourself gives the same zip.
 
-**Build it yourself:**
+**Build it yourself.** Run this in your server folder, it copies the DLLs:
 
 ```bash
 mkdir -p ~/vsb-build/ref
-# from your server folder:
 cp valheim_server_Data/Managed/{assembly_valheim,assembly_utils,UnityEngine,UnityEngine.CoreModule,UnityEngine.PhysicsModule}.dll ~/vsb-build/ref/
 cp BepInEx/core/{BepInEx,0Harmony}.dll ~/vsb-build/ref/
-bash build.sh ~/vsb-build          # CONTAINER_ENGINE=docker bash build.sh ~/vsb-build for docker
+```
+
+Then build with podman, in the folder of this repository:
+
+```bash
+bash build.sh ~/vsb-build
+```
+
+Or with docker:
+
+```bash
+CONTAINER_ENGINE=docker bash build.sh ~/vsb-build
 ```
 
 Use a separate folder: `build.sh` refuses a folder with other files in it. The result is
@@ -151,9 +161,12 @@ To stop a running job, create an empty file `inbox/cancel`.
 
 A command is a text file `inbox/<name>.cmd` with `key=value` lines. A line starting with `#` is a comment. Files are
 taken one at a time, in name order. The result goes to `done/<name>.result.txt` and to the BepInEx log, in lines
-starting with `P4C-BUILD`. Write a command under another name first and then rename it to `.cmd`, so the plugin never
-reads a half-written file. Switches take `1` or `0`; numbers out of range stop the job before it changes anything
-(`halfx`/`halfz` 1–200, `margin` 1–32, `yoffset` ±100, `rate` 1–500; plan coordinates within ±500 m).
+starting with `P4C-BUILD`.
+
+- Write a command under another name first and then rename it to `.cmd`, so the plugin never reads a half-written file.
+- Switches take `1` or `0`.
+- Numbers out of range stop the job before it changes anything: `halfx`/`halfz` 1–200, `margin` 1–32, `yoffset` ±100,
+  `rate` 1–500, plan coordinates within ±500 m.
 
 | `op=` | Keys | What it does |
 | --- | --- | --- |
@@ -187,10 +200,10 @@ Keys of `build`:
 
 ## 📐 Plan format
 
-One piece per line, separated by tabs or spaces. A line starting with `#` is a comment:
+One piece per line, separated by tabs or spaces. A line starting with `#` is a comment. The columns are the prefab name, `x`,
+`y`, `z` and `rot`:
 
 ```
-# prefab          x    y    z    rot
 stone_wall_4x2   -32   1   26    0
 wood_floor        -6   4.25 -2   90
 ```
@@ -210,9 +223,10 @@ wood_floor        -6   4.25 -2   90
 ## ⚠️ Limits
 
 - **Structural support is not checked on the server.** The game computes it on the client of the player who comes
-  near. A piece with nothing under it falls down then. Stone stands only on what is under it, or between two
-  supports on both sides, and never on wood. A wooden roof must touch its beams (tolerance about 0.15 m). In the
-  example fortress about 116 stone pieces at the top fell down. Test a new plan on a copy of the world first.
+  near. A piece with nothing under it falls down then. In the example fortress about 116 stone pieces at the top fell
+  down. Test a new plan on a copy of the world first.
+- **Stone and roofs need the right support.** Stone stands only on what is under it, or between two supports on both
+  sides, and never on wood. A wooden roof must touch its beams (tolerance about 0.15 m).
 - Cleared trees and rocks don't come back on `undo`.
 - `undo` writes back the whole terrain record of each 64×64 m zone the build touched. Ground changes players made
   in those zones after the build, even outside the yard, are lost. If two builds touched the same zone, undo them in
@@ -293,14 +307,24 @@ The plugin takes no commands from players or from the network (it only reads sig
 `sha256sum -c play4cake-P4CBuilder-*.zip.sha256` и переходите к установке ниже. Сборка воспроизводимая: собрав сами,
 вы получите тот же zip.
 
-**Собрать самому:**
+**Собрать самому.** Выполните в папке сервера, так скопируются DLL:
 
 ```bash
 mkdir -p ~/vsb-build/ref
-# из папки сервера:
 cp valheim_server_Data/Managed/{assembly_valheim,assembly_utils,UnityEngine,UnityEngine.CoreModule,UnityEngine.PhysicsModule}.dll ~/vsb-build/ref/
 cp BepInEx/core/{BepInEx,0Harmony}.dll ~/vsb-build/ref/
-bash build.sh ~/vsb-build          # для docker: CONTAINER_ENGINE=docker bash build.sh ~/vsb-build
+```
+
+Потом соберите через podman, в папке этого репозитория:
+
+```bash
+bash build.sh ~/vsb-build
+```
+
+Или через docker:
+
+```bash
+CONTAINER_ENGINE=docker bash build.sh ~/vsb-build
 ```
 
 Папка должна быть отдельной: в папку с другими файлами `build.sh` собирать откажется. Получится
@@ -323,21 +347,37 @@ P4C-BUILD start version=0.1.1 dir=.../BepInEx/config/p4c-builder
 
 1. **Сделайте бэкап мира.** Перед каждой стройкой.
 2. В игре поставьте **табличку** туда, где будет центр двора, и напишите на ней уникальный текст, например
-   `fort here`. Высота таблички — это высота двора. План поворачивается на угол таблички плюс `turn`
+   `fort here`. Высота таблички станет высотой двора. План поворачивается на угол таблички плюс `turn`
    (по умолчанию 180).
 3. Положите план в `plans/`, например [`examples/fortress.tsv`](examples/fortress.tsv).
-4. Разведка: скопируйте [`examples/commands/02-probe.cmd`](examples/commands/02-probe.cmd) в `inbox/`. Через пару
-   секунд плагин перенесёт файл в `done/` и запишет `done/02-probe.result.txt` (пример — в английской части выше).
+4. Разведка: скопируйте [`examples/commands/02-probe.cmd`](examples/commands/02-probe.cmd) в `inbox/`. Не позже чем
+   через две секунды плагин перенесёт файл в `done/` и запишет `done/02-probe.result.txt`:
+   ```
+   origin=173,37,553 yaw=270 sign_yaw=90 sign_creator_set=1 from=sign
+   ground_vs_level min=-5.871 max=7.292 mean=-0.109 (minus = pit/water, plus = hump)
+   under_water vertices=0 max_depth=0
+   beyond_8m inside=0 ramp=0 (...)
+   player_pieces=0
+   to_clear=414 Beech_small2=106 Beech_small1=96 Beech1=57 Rock_4=38 ...
+   ```
    `beyond_8m` должно быть 0, воды быть не должно, `player_pieces` должно быть 0.
 5. Стройка: скопируйте [`examples/commands/04-build.cmd`](examples/commands/04-build.cmd) в `inbox/`. Крепость на
-   1941 деталь при `rate=40`, как в примере, встала примерно за минуту.
+   1941 деталь при `rate=40`, как в примере, встала примерно за минуту:
+   ```
+   cleared=435 Beech_small2=111 ...
+   terrain zones=6 leveled=9312 clamped_8m=0 painted=6624(dirt)
+   progress placed=200 of 1941
+   ...
+   placed=1941 creator=sign
+   done id=fort1 journal=journal/fort1.txt
+   ```
 6. Обойдите постройку в игре. Опору считает игра подошедшего игрока, поэтому детали, которым не на чем стоять,
    упадут в этот момент (см. [ограничения](#ru-limits)).
-7. Если не понравилось — скопируйте [`examples/commands/05-undo.cmd`](examples/commands/05-undo.cmd) в `inbox/`.
+7. Если не понравилось, скопируйте [`examples/commands/05-undo.cmd`](examples/commands/05-undo.cmd) в `inbox/`.
 
 Остановить текущую работу: создайте пустой файл `inbox/cancel`.
 
-<p align="center"><img src="docs/terminal-build.svg" alt="Анимированный терминал: разведка площадки, стройка на 1941 деталь и откат, каждая команда — скопированный файл" width="90%"><br><sub>Разведка, стройка и откат через файлы-команды. Данные — пример. Статичный кадр: <a href="docs/terminal-build.png">terminal-build.png</a>.</sub></p>
+<p align="center"><img src="docs/terminal-build.svg" alt="Анимированный терминал: разведка площадки, стройка на 1941 деталь и откат, каждая команда запускается копированием файла" width="90%"><br><sub>Разведка, стройка и откат через файлы-команды. Данные для примера. Статичный кадр: <a href="docs/terminal-build.png">terminal-build.png</a>.</sub></p>
 
 <a id="ru-commands"></a>
 
@@ -345,18 +385,21 @@ P4C-BUILD start version=0.1.1 dir=.../BepInEx/config/p4c-builder
 
 <p align="center"><img src="docs/how-it-works.png" alt="Схема: файл-команда проходит inbox и done, op=build проверяет площадку, ведёт журнал и меняет записи мира, игроки получают их от сервера; ниже signs, probe, dump и undo" width="100%"></p>
 
-Команда — текстовый файл `inbox/<имя>.cmd` со строками `ключ=значение`. Строка с `#` в начале — комментарий. Файлы
-берутся по одному, по порядку имён. Ответ пишется в `done/<имя>.result.txt` и в лог BepInEx, в строки
-с `P4C-BUILD`. Команду сначала запишите под другим именем, а потом переименуйте в `.cmd`, чтобы плагин не прочитал
-недописанный файл. Переключатели — `1` или `0`; числа вне пределов останавливают работу до любых изменений
-(`halfx`/`halfz` 1–200, `margin` 1–32, `yoffset` ±100, `rate` 1–500; координаты плана в пределах ±500 м).
+Команда — это текстовый файл `inbox/<имя>.cmd` со строками `ключ=значение`. Строка с `#` в начале считается
+комментарием. Файлы берутся по одному, по порядку имён. Ответ пишется в `done/<имя>.result.txt` и в лог BepInEx,
+в строки с `P4C-BUILD`.
+
+- Команду сначала запишите под другим именем, а потом переименуйте в `.cmd`, чтобы плагин не прочитал недописанный файл.
+- Переключатели принимают `1` или `0`.
+- Числа вне пределов останавливают работу до любых изменений: `halfx`/`halfz` 1–200, `margin` 1–32, `yoffset` ±100,
+  `rate` 1–500, координаты плана в пределах ±500 м.
 
 | `op=` | Ключи | Что делает |
 | --- | --- | --- |
 | `signs` | — | Список всех табличек: место, поворот, текст. |
-| `probe` | `sign=` или `at=`, `halfx=45 halfz=35 margin=8` | Разведка площадки: земля относительно уровня двора, вода, предел 8 м, что стоит на месте. Высоты по вершинам — в `out/<имя>.heights.tsv`. Ничего не меняет. |
-| `dump` | `plan=` и/или `prefabs=a,b` | Коллайдеры и точки привязки префабов → `out/<имя>.dump.tsv`. |
-| `build` | `id= plan=`, `sign=` или `at=` | Проверки → журнал → расчистка → выравнивание и покраска земли → детали. |
+| `probe` | `sign=` или `at=`, `halfx=45 halfz=35 margin=8` | Разведка площадки: земля относительно уровня двора, вода, предел 8 м, что стоит на месте. Высоты по вершинам пишутся в `out/<имя>.heights.tsv`. Ничего не меняет. |
+| `dump` | `plan=` и/или `prefabs=a,b` | Пишет коллайдеры и точки привязки префабов в `out/<имя>.dump.tsv`. |
+| `build` | `id= plan=`, `sign=` или `at=` | Делает проверки, пишет журнал, расчищает площадку, выравнивает и красит землю, потом ставит детали. |
 | `undo` | `id=` | Убирает детали с меткой `id`, возвращает землю по журналу и переименовывает журнал в `<id>.undone-<время>.txt`. |
 
 Ключи `build`:
@@ -371,48 +414,49 @@ P4C-BUILD start version=0.1.1 dir=.../BepInEx/config/p4c-builder
 | `yoffset` | `0` | Добавка к высоте двора. |
 | `halfx`, `halfz` | `45`, `35` | Половина размера двора в метрах по осям плана x и z. |
 | `margin` | `8` | Ширина плавного ската вокруг двора. |
-| `level` | `1` | `0` — землю не трогать. |
+| `level` | `1` | `0` не трогает землю. |
 | `paint` | `dirt` | `dirt`, `paved`, `cultivate` или `none`. |
-| `clear` | `1` | `0` — деревья и камни оставить. |
+| `clear` | `1` | `0` оставляет деревья и камни. |
 | `rate` | `20` | Деталей в секунду, от 1 до 500. |
 | `creator` | `sign` | Владелец деталей: владелец таблички, `none` или ID игрока. |
 | `removesign` | `1` | Убрать табличку после стройки. |
-| `force` | `0` | `1` — строить, даже если на площадке постройки игроков. |
+| `force` | `0` | `1` строит, даже если на площадке постройки игроков. |
 
 <a id="ru-plan"></a>
 
 ## 📐 Формат плана
 
-Одна деталь на строку, через табуляцию или пробелы. Строка с `#` в начале — комментарий:
+Одна деталь на строку, через табуляцию или пробелы. Строка с `#` в начале считается комментарием. Столбцы:
+имя префаба, `x`, `y`, `z` и `rot`:
 
 ```
-# prefab          x    y    z    rot
 stone_wall_4x2   -32   1   26    0
 wood_floor        -6   4.25 -2   90
 ```
 
 - `x` направлен на восток, `z` на север, `y` вверх, в метрах от центра двора. Это координаты до поворота плана по
   табличке.
-- `rot` — поворот вокруг вертикальной оси, в градусах.
-- `x y z` — это **точка детали** в игре, и она не всегда внизу: у стен она в центре, у пола — на поверхности.
-  Поправки для частых деталей, снятые через `op=dump`, — в [`docs/prefab-pivots.tsv`](docs/prefab-pivots.tsv).
+- `rot` задаёт поворот вокруг вертикальной оси, в градусах.
+- `x y z` — это **точка детали** в игре, и она не всегда внизу: у стен она в центре, у пола на поверхности.
+  Поправки для частых деталей, снятые через `op=dump`, лежат в [`docs/prefab-pivots.tsv`](docs/prefab-pivots.tsv).
 - Каждый префаб должен быть в игре. Иначе стройка остановится, ничего не изменив.
 
-<p align="center"><img src="docs/fortress-plan.png" alt="Вид сверху на крепость из примера в координатах плана: табличка в центре, двор, скат и двенадцать пронумерованных мест" width="100%"><br><sub>План из примера сверху: двор и скат — как в <a href="examples/commands/04-build.cmd">04-build.cmd</a>.</sub></p>
+<p align="center"><img src="docs/fortress-plan.png" alt="Вид сверху на крепость из примера в координатах плана: табличка в центре, двор, скат и двенадцать пронумерованных мест" width="100%"><br><sub>План из примера сверху: двор и скат как в <a href="examples/commands/04-build.cmd">04-build.cmd</a>.</sub></p>
 
 <a id="ru-limits"></a>
 
 ## ⚠️ Ограничения
 
 - **Опору сервер не проверяет.** Её считает клиент игрока, который подошёл к постройке, и деталь без опоры в этот
-  момент падает. Камень держится только на том, что под ним, или между двумя опорами с двух сторон, и на дереве не
-  стоит. Деревянная крыша должна касаться брусьев (допуск около 0,15 м). В примере крепости обвалилось около
-  116 каменных деталей наверху. Новый план сначала проверьте на копии мира.
+  момент падает. В примере крепости обвалилось около 116 каменных деталей наверху. Новый план сначала проверьте на
+  копии мира.
+- **Камню и крышам нужна правильная опора.** Камень держится только на том, что под ним, или между двумя опорами с
+  двух сторон, и на дереве не стоит. Деревянная крыша должна касаться балок (допуск около 0,15 м).
 - Убранные деревья и камни при `undo` не возвращаются.
 - `undo` возвращает запись рельефа каждой задетой зоны 64×64 м целиком. Изменения земли, которые игроки сделали в
   этих зонах после стройки, даже за пределами двора, пропадут. Если две стройки задели одну зону, откатывайте их
   в обратном порядке.
-- Землю нельзя сдвинуть больше чем на 8 м от исходной высоты — это предел самой игры. `probe` показывает, какая часть
+- Землю нельзя сдвинуть больше чем на 8 м от исходной высоты. Это предел самой игры. `probe` показывает, какая часть
   площадки за него выходит.
 - В наших пробах мод, который вешает таблички на сундуки (ServersideQoL), подписал и сундуки постройки. У таких табличек
   нет метки стройки, но при `undo` они пропадают вместе со своими сундуками.
@@ -423,9 +467,9 @@ wood_floor        -6   4.25 -2   90
 
 ## 🔒 Безопасность
 
-Плагин не принимает команд от игроков и из сети (он только читает тексты табличек). Кто может писать файлы в `BepInEx/config/p4c-builder/inbox/`, тот
-может менять мир, поэтому право записи в эту папку должно быть только у пользователя сервера. Подробности —
-в [SECURITY.md](SECURITY.md).
+Плагин не принимает команд от игроков и из сети (он только читает тексты табличек). Кто может писать файлы в
+`BepInEx/config/p4c-builder/inbox/`, тот может менять мир, поэтому право записи в эту папку должно быть только у
+пользователя сервера. Подробности в [SECURITY.md](SECURITY.md).
 
 <a id="ru-license"></a>
 
