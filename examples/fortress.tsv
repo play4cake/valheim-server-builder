@@ -1,6 +1,9 @@
-# Example plan: a fortress, 1941 pieces. prefab x y z rot (metres from the yard centre; x east, z north, y up; degrees)
-# Built on a live Valheim 1.0.32 server. About 116 stone pieces at the top (tower tops, forge roof) had no support and
-# fell down once a player came near - use it as a format example, not as a finished design.
+# EN: Example plan: a fortress, 1941 pieces. prefab x y z rot (metres from the yard centre; x east, z north, y up; degrees)
+#   Built on a live Valheim 1.0.32 server. About 116 stone pieces at the top (tower tops, forge roof) had no support and
+#   fell down once a player came near - use it as a format example, not as a finished design.
+# RU: Пример плана: крепость, 1941 деталь. prefab x y z rot (метры от центра двора; x восток, z север, y вверх; градусы)
+#   Построена на рабочем сервере Valheim 1.0.32. Около 116 каменных деталей наверху (верх башен, крыша кузницы) не имели опоры и
+#   упали, когда подошёл игрок: берите этот файл как пример формата, а не как готовый проект.
 stone_wall_4x2	-32	1	26	0
 stone_wall_4x2	-32	3	26	0
 stone_wall_4x2	-32	5	26	0

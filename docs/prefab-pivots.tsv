@@ -1,11 +1,19 @@
-# Where the game puts the pivot of a piece, measured with op=dump on Valheim 1.0.32.
-# Useful when a plan comes from a 3D sketch that places each model by its BOTTOM:
-# add dy to y and drot to the rotation to get the plan line the game expects.
-#   walls, poles, logs - pivot in the centre (raise by half the height); floors - pivot = walking surface;
-#   4 m beam - snap point 0.25 above the pivot, so it sits with its centre on top of a pole;
-#   roof slopes, stairs, step ladder - rise towards local -z in the game, so a sketch rising to +z needs 180 degrees;
-#   ridges - pivot at the bottom, in the plane of the slopes: 45 degrees 0.75 lower, 26 degrees 0.25 lower;
-#   banners - pivot on the top bar (2.42 above the bottom), cloth along z, so 90 degrees.
+# EN: Where the game puts the pivot of a piece, measured with op=dump on Valheim 1.0.32.
+#   Useful when a plan comes from a 3D sketch that places each model by its BOTTOM:
+#   add dy to y and drot to the rotation to get the plan line the game expects.
+#     walls, poles, logs - pivot in the centre (raise by half the height); floors - pivot = walking surface;
+#     4 m beam - snap point 0.25 above the pivot, so it sits with its centre on top of a pole;
+#     roof slopes, stairs, step ladder - rise towards local -z in the game, so a sketch rising to +z needs 180 degrees;
+#     ridges - pivot at the bottom, in the plane of the slopes: 45 degrees 0.75 lower, 26 degrees 0.25 lower;
+#     banners - pivot on the top bar (2.42 above the bottom), cloth along z, so 90 degrees.
+# RU: Где у детали опорная точка (pivot) в игре, измерено через op=dump на Valheim 1.0.32.
+#   Нужно, если план сделан по 3D-эскизу, где каждая модель ставится по своему НИЗУ:
+#   прибавьте dy к y и drot к повороту, и получится строка плана, которую ждёт игра.
+#     стены, столбы, брёвна - точка в центре (поднять на половину высоты); полы - точка = поверхность, по которой ходят;
+#     балка 4 м - точка привязки на 0.25 выше опорной, поэтому балка ложится центром на верх столба;
+#     скаты крыши, лестницы, приставная лестница - в игре поднимаются к локальной -z, эскизу с подъёмом к +z нужны 180 градусов;
+#     коньки - точка внизу, в плоскости скатов: 45 градусов на 0.75 ниже, 26 градусов на 0.25 ниже;
+#     знамёна - точка на верхней перекладине (2.42 над низом), ткань вдоль z, поэтому 90 градусов.
 # prefab	dy	drot	note
 stone_wall_4x2	1	0	centre, 4x2x1 m
 stone_wall_2x1	0.5	0	centre

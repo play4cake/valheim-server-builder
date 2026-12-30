@@ -1,19 +1,34 @@
 #!/usr/bin/env bash
-# Builds the plugin in a .NET SDK container and packs it like a Thunderstore package.
+# EN: Builds the plugin in a .NET SDK container and packs it like a Thunderstore package.
 #
-#   bash build.sh <work-dir>
+#     bash build.sh <work-dir>
 #
-# <work-dir> must be a folder of its own: the script refuses a folder with anything but ref/, src/, out/, dist/, nuget/,
-# because it deletes src/ and out/ and the container mount relabels the folder for SELinux (:Z).
+#   <work-dir> must be a folder of its own: the script refuses a folder with anything but ref/, src/, out/, dist/, nuget/,
+#   because it deletes src/ and out/ and the container mount relabels the folder for SELinux (:Z).
 #
-# Before the first build put the DLLs of your own Valheim dedicated server into <work-dir>/ref:
-#   valheim_server_Data/Managed/{assembly_valheim,assembly_utils,UnityEngine,UnityEngine.CoreModule,UnityEngine.PhysicsModule}.dll
-#   BepInEx/core/{BepInEx,0Harmony}.dll
-# They belong to the game and to BepInEx, so they are not in this repository.
+#   Before the first build put the DLLs of your own Valheim dedicated server into <work-dir>/ref:
+#     valheim_server_Data/Managed/{assembly_valheim,assembly_utils,UnityEngine,UnityEngine.CoreModule,UnityEngine.PhysicsModule}.dll
+#     BepInEx/core/{BepInEx,0Harmony}.dll
+#   They belong to the game and to BepInEx, so they are not in this repository.
 #
-# Result: <work-dir>/dist/play4cake-P4CBuilder-<version>.zip (manifest.json + plugins/P4CBuilder.dll, fixed dates in the
-# archive, so the same sources, DLLs and SDK image give the same zip) and its .sha256. NuGet cache: <work-dir>/nuget.
-# Container engine: podman, or docker with CONTAINER_ENGINE=docker.
+#   Result: <work-dir>/dist/play4cake-P4CBuilder-<version>.zip (manifest.json + plugins/P4CBuilder.dll, fixed dates in the
+#   archive, so the same sources, DLLs and SDK image give the same zip) and its .sha256. NuGet cache: <work-dir>/nuget.
+#   Container engine: podman, or docker with CONTAINER_ENGINE=docker.
+# RU: Собирает плагин в контейнере .NET SDK и упаковывает его как пакет Thunderstore.
+#
+#     bash build.sh <рабочая-папка>
+#
+#   <рабочая-папка> должна быть отдельной: скрипт откажется от папки, где есть что-то кроме ref/, src/, out/, dist/, nuget/,
+#   потому что он удаляет src/ и out/, а подключение к контейнеру меняет метки SELinux у папки (:Z).
+#
+#   Перед первой сборкой положите DLL вашего выделенного сервера Valheim в <рабочая-папка>/ref:
+#     valheim_server_Data/Managed/{assembly_valheim,assembly_utils,UnityEngine,UnityEngine.CoreModule,UnityEngine.PhysicsModule}.dll
+#     BepInEx/core/{BepInEx,0Harmony}.dll
+#   Они принадлежат игре и BepInEx, поэтому в этом репозитории их нет.
+#
+#   Результат: <рабочая-папка>/dist/play4cake-P4CBuilder-<версия>.zip (manifest.json + plugins/P4CBuilder.dll, даты в архиве
+#   постоянные, поэтому одинаковые исходники, DLL и образ SDK дают одинаковый zip) и его .sha256. Кэш NuGet: <рабочая-папка>/nuget.
+#   Движок контейнеров: podman или docker с CONTAINER_ENGINE=docker.
 set -euo pipefail
 W="${1:?usage: build.sh <work-dir>}"
 W="$(cd "${W}" && pwd)"
