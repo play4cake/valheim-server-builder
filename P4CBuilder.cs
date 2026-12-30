@@ -1,35 +1,67 @@
-// P4C Builder - a server-side Valheim plugin (BepInEx) that places prepared buildings into a running world.
-// It levels and paints the ground under them and clears trees and rocks; every build can be undone from its journal.
+// EN: P4C Builder - a server-side Valheim plugin (BepInEx) that places prepared buildings into a running world.
+//   It levels and paints the ground under them and clears trees and rocks; every build can be undone from its journal.
 //
-// How it works. Without a command the plugin does NOTHING (it only looks into the inbox folder every 2 s) and it does
-// not patch the game. A command is a file
-//   BepInEx/config/p4c-builder/inbox/<name>.cmd   (key=value lines, # starts a comment)
-// The plugin moves it to done/, runs it and writes the progress to done/<name>.result.txt and to the BepInEx log
-// (lines starting with P4C-BUILD). To stop the current job, create an empty file inbox/cancel.
+//   How it works. Without a command the plugin does NOTHING (it only looks into the inbox folder every 2 s) and it does
+//   not patch the game. A command is a file
+//     BepInEx/config/p4c-builder/inbox/<name>.cmd   (key=value lines, # starts a comment)
+//   The plugin moves it to done/, runs it and writes the progress to done/<name>.result.txt and to the BepInEx log
+//   (lines starting with P4C-BUILD). To stop the current job, create an empty file inbox/cancel.
 //
-// Operations (op=...):
-//   signs   - list the signs in the world (text, position) - to find the one you need
-//   probe   - survey a site without changing anything: ground height against the sign, water, what stands there
-//   dump    - exact piece sizes from the game itself: colliders and snap points -> out/<name>.dump.tsv
-//   build   - checks -> journal -> clearing -> levelling and painting the ground -> pieces, a few per second
-//   undo    - roll a build back from its journal: remove the placed pieces, restore the ground
-//             (cleared trees and rocks are not brought back)
+//   Operations (op=...):
+//     signs   - list the signs in the world (text, position) - to find the one you need
+//     probe   - survey a site without changing anything: ground height against the sign, water, what stands there
+//     dump    - exact piece sizes from the game itself: colliders and snap points -> out/<name>.dump.tsv
+//     build   - checks -> journal -> clearing -> levelling and painting the ground -> pieces, a few per second
+//     undo    - roll a build back from its journal: remove the placed pieces, restore the ground
+//               (cleared trees and rocks are not brought back)
 //
-// The site is given by a sign: sign=<text on the sign> (yard centre = sign position, plan rotation = sign rotation + turn)
-// or by a point at=x,y,z,yaw. Yard height = sign height + yoffset.
+//   The site is given by a sign: sign=<text on the sign> (yard centre = sign position, plan rotation = sign rotation + turn)
+//   or by a point at=x,y,z,yaw. Yard height = sign height + yoffset.
 //
-// Why it is done this way (game code of Valheim 1.0.32):
-//  - NOT through loaded zones: a dedicated server keeps zones loaded only around 1e6,0,1e6 (Game.FixedUpdate), and mods
-//    such as Dedicated Simulation load them only around players. So everything works on world records (ZDO)
-//    directly - it works with nobody online, too;
-//  - terrain: the original ground of a zone = HeightmapBuilder.RequestTerrainSync (the same generator that builds the
-//    zone), changes = ZDO _TerrainCompiler with TCData bytes (TerrainComp.Save/Load format v2: 65x65 vertices of
-//    levelDelta/smoothDelta plus paint). The game limits changes to +-8 m from the original ground, and so do we.
-//    Players get it through ZDO sync; where the zone is already open, TerrainComp.CheckLoad re-reads it by DataRevision;
-//  - a piece = a new ZDO of the prefab with the same flags ZNetView.Awake sets (Persistent/Type/Distant/Prefab/Rotation);
-//    its owner (creator) is whoever placed the sign, as if they had built it with a hammer; the tag p4c_build=<id> is
-//    used by undo. The object itself is created by the game of a player who comes near, and that game also computes
-//    structural support (WearNTear): a piece without support falls down in front of that player.
+//   Why it is done this way (game code of Valheim 1.0.32):
+//    - NOT through loaded zones: a dedicated server keeps zones loaded only around 1e6,0,1e6 (Game.FixedUpdate), and mods
+//      such as Dedicated Simulation load them only around players. So everything works on world records (ZDO)
+//      directly - it works with nobody online, too;
+//    - terrain: the original ground of a zone = HeightmapBuilder.RequestTerrainSync (the same generator that builds the
+//      zone), changes = ZDO _TerrainCompiler with TCData bytes (TerrainComp.Save/Load format v2: 65x65 vertices of
+//      levelDelta/smoothDelta plus paint). The game limits changes to +-8 m from the original ground, and so do we.
+//      Players get it through ZDO sync; where the zone is already open, TerrainComp.CheckLoad re-reads it by DataRevision;
+//    - a piece = a new ZDO of the prefab with the same flags ZNetView.Awake sets (Persistent/Type/Distant/Prefab/Rotation);
+//      its owner (creator) is whoever placed the sign, as if they had built it with a hammer; the tag p4c_build=<id> is
+//      used by undo. The object itself is created by the game of a player who comes near, and that game also computes
+//      structural support (WearNTear): a piece without support falls down in front of that player.
+// RU: P4C Builder - серверный плагин Valheim (BepInEx), который ставит готовые постройки в работающий мир.
+//   Он выравнивает и красит под ними землю, убирает деревья и камни; любую постройку можно отменить по её журналу.
+//
+//   Как это работает. Без команды плагин НИЧЕГО не делает (только заглядывает в папку inbox каждые 2 с) и игру
+//   не изменяет. Команда - это файл
+//     BepInEx/config/p4c-builder/inbox/<name>.cmd   (строки key=value, с # начинается комментарий)
+//   Плагин переносит его в done/, выполняет и пишет ход работы в done/<name>.result.txt и в журнал BepInEx
+//   (строки начинаются с P4C-BUILD). Чтобы остановить текущее задание, создайте пустой файл inbox/cancel.
+//
+//   Операции (op=...):
+//     signs   - перечислить таблички мира (текст, координаты), чтобы найти нужную
+//     probe   - осмотреть площадку, ничего не меняя: высота земли относительно таблички, вода, что там стоит
+//     dump    - точные размеры деталей из самой игры: коллайдеры и точки привязки -> out/<name>.dump.tsv
+//     build   - проверки -> журнал -> расчистка -> выравнивание и покраска земли -> детали, по несколько в секунду
+//     undo    - откатить постройку по журналу: убрать поставленные детали, вернуть землю
+//               (убранные деревья и камни не возвращаются)
+//
+//   Площадку задаёт табличка: sign=<текст таблички> (центр двора = место таблички, поворот плана = поворот таблички + turn)
+//   или точка at=x,y,z,yaw. Высота двора = высота таблички + yoffset.
+//
+//   Почему сделано так (код игры Valheim 1.0.32):
+//    - НЕ через загруженные зоны: выделенный сервер держит загруженными только зоны вокруг 1e6,0,1e6 (Game.FixedUpdate), а моды
+//      вроде Dedicated Simulation загружают их только вокруг игроков. Поэтому вся работа идёт прямо с записями мира (ZDO)
+//      и не требует, чтобы кто-то был в игре;
+//    - рельеф: исходная земля зоны = HeightmapBuilder.RequestTerrainSync (тот же генератор, что строит
+//      зону), изменения = ZDO _TerrainCompiler с байтами TCData (формат TerrainComp.Save/Load v2: 65x65 вершин
+//      levelDelta/smoothDelta плюс краска). Игра ограничивает изменения +-8 м от исходной земли, плагин тоже.
+//      Игроки получают их через синхронизацию ZDO; где зона уже открыта, TerrainComp.CheckLoad перечитывает их по DataRevision;
+//    - деталь = новый ZDO префаба с теми же флагами, что ставит ZNetView.Awake (Persistent/Type/Distant/Prefab/Rotation);
+//      её владелец (creator) - тот, кто поставил табличку, как будто он построил её молотком; метка p4c_build=<id>
+//      нужна для undo. Сам объект создаёт игра того игрока, который подошёл близко, и она же считает
+//      опору (WearNTear): деталь без опоры падает на глазах у этого игрока.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -102,7 +134,7 @@ namespace P4CBuilder
             catch (Exception e) { Logger.LogWarning("P4C-BUILD poll error: " + e.GetType().Name + ": " + e.Message); }
         }
 
-        // ---------------------------------------------------------------------------------------------------- plumbing
+        // ---------------------------------------------------------------------------------------- plumbing · служебное
         sealed class Result
         {
             readonly StreamWriter _w;
@@ -131,7 +163,8 @@ namespace P4CBuilder
         }
 
         static string Get(Dictionary<string, string> c, string k, string def) => c.TryGetValue(k, out string v) && v.Length > 0 ? v : def;
-        // Numbers from a command: finite and within [min, max], otherwise the job stops with an error before any change
+        // EN: Numbers from a command: finite and within [min, max], otherwise the job stops with an error before any change
+        // RU: Числа из команды: конечные и в пределах [min, max], иначе задание останавливается с ошибкой до любых изменений
         static float GetF(Dictionary<string, string> c, string k, float def, float min, float max) => Num(k, Get(c, k, def.ToString(Inv)), min, max);
         static float Num(string what, string s, float min, float max)
         {
@@ -140,7 +173,8 @@ namespace P4CBuilder
                 throw new ArgumentException(what + "=" + s + " is out of range " + F(min) + ".." + F(max));
             return v;
         }
-        // Sign texts come from players: no control characters (no fake lines in results and logs), at most 100 characters
+        // EN: Sign texts come from players: no control characters (no fake lines in results and logs), at most 100 characters
+        // RU: Тексты табличек пишут игроки: убираем управляющие символы (без поддельных строк в результатах и журналах), не больше 100 символов
         static string Clean(string s)
         {
             if (s == null) return "";
@@ -161,7 +195,8 @@ namespace P4CBuilder
             int i = s.IndexOf(':');
             return new ZDOID(long.Parse(s.Substring(0, i), Inv), uint.Parse(s.Substring(i + 1), Inv));
         }
-        // Plain file names only: letters, digits, dot, dash, underscore (no paths, no "C:", no streams, no "..")
+        // EN: Plain file names only: letters, digits, dot, dash, underscore (no paths, no "C:", no streams, no "..")
+        // RU: Только простые имена файлов: буквы, цифры, точка, дефис, подчёркивание (без путей, "C:", потоков и "..")
         static bool SafeName(string s) => s.Length > 0 && s.Length <= 100 && char.IsLetterOrDigit(s[0]) && !s.Contains("..")
             && s.All(ch => ch < 128 && (char.IsLetterOrDigit(ch) || ch == '.' || ch == '-' || ch == '_'));
         static void Inc(Dictionary<string, int> d, string k) { d.TryGetValue(k, out int n); d[k] = n + 1; }
@@ -229,7 +264,8 @@ namespace P4CBuilder
             else ZDOMan.instance.DestroyZDO(z);
         }
 
-        // A new world object, the same way ZNetView.Awake creates it for a freshly placed prefab
+        // EN: A new world object, the same way ZNetView.Awake creates it for a freshly placed prefab
+        // RU: Новый объект мира, созданный так же, как ZNetView.Awake создаёт его для только что поставленного префаба
         static ZDO NewZdo(GameObject prefab, Vector3 pos, Quaternion rot)
         {
             ZNetView nv = prefab.GetComponent<ZNetView>();
@@ -244,7 +280,7 @@ namespace P4CBuilder
             return z;
         }
 
-        // -------------------------------------------------------------------------------------------------- site
+        // --------------------------------------------------------------------------------------- site · площадка
         sealed class Frame
         {
             public Vector3 Pos;
@@ -276,7 +312,8 @@ namespace P4CBuilder
             return list;
         }
 
-        // Site centre and rotation: from a sign (sign=text, turn=added rotation) or explicit (at=x,y,z,yaw)
+        // EN: Site centre and rotation: from a sign (sign=text, turn=added rotation) or explicit (at=x,y,z,yaw)
+        // RU: Центр и поворот площадки: по табличке (sign=текст, turn=добавочный поворот) или явно (at=x,y,z,yaw)
         static Frame ResolveFrame(Dictionary<string, string> c, Result r)
         {
             float yoff = GetF(c, "yoffset", 0f, -100f, 100f);
@@ -309,7 +346,8 @@ namespace P4CBuilder
             return fr;
         }
 
-        // Objects on the site from the world records (rectangle in plan coordinates + pad)
+        // EN: Objects on the site from the world records (rectangle in plan coordinates + pad)
+        // RU: Объекты на площадке по записям мира (прямоугольник в координатах плана + запас pad)
         sealed class Scan
         {
             public readonly List<ZDO> Clear = new List<ZDO>();
@@ -357,7 +395,9 @@ namespace P4CBuilder
                     case KChar: s.Creatures++; break;
                     case KItem: s.Items++; break;
                     case KVeg: s.Clear.Add(z); Inc(s.ClearKinds, PrefabName(z)); break;
-                    case KUnknown: break; // service objects (_ZoneCtrl, _TerrainCompiler) and items of client-side mods
+                    // EN: service objects (_ZoneCtrl, _TerrainCompiler) and items of client-side mods
+                    // RU: служебные объекты (_ZoneCtrl, _TerrainCompiler) и предметы клиентских модов
+                    case KUnknown: break;
                     default: Inc(s.Other, PrefabName(z)); break;
                 }
             }
@@ -372,8 +412,9 @@ namespace P4CBuilder
             return false;
         }
 
-        // ----------------------------------------------------------------------------------------------- terrain
-        // One 64x64 zone: original ground + changes from TCData (TerrainComp.Save format v2)
+        // -------------------------------------------------------------------------------------- terrain · рельеф
+        // EN: One 64x64 zone: original ground + changes from TCData (TerrainComp.Save format v2)
+        // RU: Одна зона 64x64: исходная земля + изменения из TCData (формат TerrainComp.Save v2)
         sealed class ZoneTerrain
         {
             public Vector2s Id;
@@ -419,7 +460,9 @@ namespace P4CBuilder
                     if (ModH[i]) { Level[i] = p.ReadSingle(); Smooth[i] = p.ReadSingle(); }
                 }
                 int np = p.ReadInt();
-                if (np != n) { Bad = true; return; } // old paint format (W*W) - such a zone is left alone
+                // EN: old paint format (W*W) - such a zone is left alone
+                // RU: старый формат краски (W*W) - такую зону не трогаем
+                if (np != n) { Bad = true; return; }
                 for (int i = 0; i < np; i++)
                 {
                     ModP[i] = p.ReadBool();
@@ -454,7 +497,8 @@ namespace P4CBuilder
 
         static GameObject TcPrefab() => ZoneSystem.instance.m_zonePrefab.GetComponentInChildren<Heightmap>().m_terrainCompilerPrefab;
 
-        // All zones touched by the site rectangle + slope
+        // EN: All zones touched by the site rectangle + slope
+        // RU: Все зоны, которые задевает прямоугольник площадки вместе с откосом
         static List<ZoneTerrain> Zones(Frame fr, float hx, float hz, float margin)
         {
             Heightmap hmPrefab = ZoneSystem.instance.m_zonePrefab.GetComponentInChildren<Heightmap>();
@@ -489,7 +533,8 @@ namespace P4CBuilder
             return byZone.Values.ToList();
         }
 
-        // 0 inside the rectangle, outside - the distance to it
+        // EN: 0 inside the rectangle, outside - the distance to it
+        // RU: Внутри прямоугольника 0, снаружи - расстояние до него
         static float OutDist(Vector3 l, float hx, float hz)
         {
             float dx = Mathf.Max(0f, Mathf.Abs(l.x) - hx), dz = Mathf.Max(0f, Mathf.Abs(l.z) - hz);
@@ -505,7 +550,7 @@ namespace P4CBuilder
             return Mathf.Lerp(level, cur, t);
         }
 
-        // ------------------------------------------------------------------------------------------- signs
+        // -------------------------------------------------------------------------------- signs · таблички
         IEnumerator OpSigns(Result r)
         {
             List<ZDO> all = FindSigns(null);
@@ -514,7 +559,7 @@ namespace P4CBuilder
             yield break;
         }
 
-        // ------------------------------------------------------------------------------------------- probe
+        // ---------------------------------------------------------------------------------- probe · осмотр
         IEnumerator OpProbe(string name, Dictionary<string, string> c, Result r)
         {
             Frame fr = ResolveFrame(c, r);
@@ -568,7 +613,7 @@ namespace P4CBuilder
             r.Line("ruins=" + s.Ruins + " creatures=" + s.Creatures + " items=" + s.Items + " ours=" + s.Ours + " other: " + Kinds(s.Other));
         }
 
-        // -------------------------------------------------------------------------------------------- dump
+        // -------------------------------------------------------------------------- dump · размеры деталей
         IEnumerator OpDump(string name, Dictionary<string, string> c, Result r)
         {
             var names = new List<string>();
@@ -630,7 +675,7 @@ namespace P4CBuilder
             yield break;
         }
 
-        // ------------------------------------------------------------------------------------------------- plan
+        // ------------------------------------------------------------------------------------------ plan · план
         sealed class PlanItem { public string Prefab; public Vector3 L; public float R; public int N; }
 
         List<PlanItem> ReadPlan(string plan, Result r)
@@ -663,7 +708,7 @@ namespace P4CBuilder
             return items;
         }
 
-        // ------------------------------------------------------------------------------------------- build
+        // ------------------------------------------------------------------------------- build · постройка
         IEnumerator OpBuild(Dictionary<string, string> c, Result r)
         {
             string id = Get(c, "id", "");
@@ -684,7 +729,8 @@ namespace P4CBuilder
             if (paint != "dirt" && paint != "paved" && paint != "cultivate" && paint != "none") { r.Line("error=paint must be dirt, paved, cultivate or none"); yield break; }
             Color paintColor = paint == "paved" ? Heightmap.m_paintMaskPaved : paint == "cultivate" ? Heightmap.m_paintMaskCultivated : Heightmap.m_paintMaskDirt;
 
-            // checks before any change
+            // EN: checks before any change
+            // RU: проверки до любых изменений
             if (NoBuild(fr, hx, hz)) { r.Line("error=the site touches an area where the game forbids building (a location)"); yield break; }
             Scan scan = ScanArea(fr, hx, hz, 1f, -30f, 60f);
             if (scan.PlayerPieces.Count > 0 && !force)
@@ -702,7 +748,8 @@ namespace P4CBuilder
                 j.WriteLine("# P4C Builder " + Version + " build journal " + id + " " + DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", Inv));
                 j.WriteLine("origin " + F(fr.Pos) + " " + F(fr.Yaw) + " " + F(hx) + " " + F(hz) + " " + F(margin));
 
-                // clearing
+                // EN: clearing
+                // RU: расчистка
                 if (clear)
                 {
                     int k = 0;
@@ -716,7 +763,8 @@ namespace P4CBuilder
                     r.Line("cleared=" + k + " " + Kinds(scan.ClearKinds));
                 }
 
-                // ground: levelling (like TerrainComp.LevelTerrain, but per vertex + a smooth slope) and paint
+                // EN: ground: levelling (like TerrainComp.LevelTerrain, but per vertex + a smooth slope) and paint
+                // RU: земля: выравнивание (как TerrainComp.LevelTerrain, но по каждой вершине + плавный откос) и покраска
                 if (zones.Count > 0)
                 {
                     int changed = 0, clamped = 0, painted = 0;
@@ -769,7 +817,8 @@ namespace P4CBuilder
                     r.Line("terrain zones=" + zones.Count + " leveled=" + changed + " clamped_8m=" + clamped + " painted=" + painted + (paint != "none" ? "(" + paint + ")" : ""));
                 }
 
-                // pieces: bottom to top, rate per second
+                // EN: pieces: bottom to top, rate per second
+                // RU: детали: снизу вверх, по rate в секунду
                 plan.Sort((a, b) => a.L.y != b.L.y ? a.L.y.CompareTo(b.L.y) : a.N.CompareTo(b.N));
                 int placed = 0;
                 float budget = 0f;
@@ -806,7 +855,7 @@ namespace P4CBuilder
             r.Line("done id=" + id + " journal=journal/" + id + ".txt");
         }
 
-        // -------------------------------------------------------------------------------------------- undo
+        // ----------------------------------------------------------------------------------- undo · отмена
         IEnumerator OpUndo(Dictionary<string, string> c, Result r)
         {
             string id = Get(c, "id", "");
@@ -815,7 +864,8 @@ namespace P4CBuilder
             if (!File.Exists(jpath)) { r.Line("error=no journal journal/" + id + ".txt"); yield break; }
             string[] lines = File.ReadAllLines(jpath);
 
-            // pieces: by the tag p4c_build=id in the whole world (more reliable than the journal if it was cut short)
+            // EN: pieces: by the tag p4c_build=id in the whole world (more reliable than the journal if it was cut short)
+            // RU: детали: по метке p4c_build=id во всём мире (надёжнее журнала, если он оборвался)
             var mine = AllZdos().Values.Where(z => z != null && z.IsValid() && z.GetString(TagHash) == id).ToList();
             int k = 0;
             foreach (ZDO z in mine)
@@ -825,7 +875,8 @@ namespace P4CBuilder
             }
             r.Line("removed pieces=" + k);
 
-            // ground: put TCData back as it was; delete terrain records the build created
+            // EN: ground: put TCData back as it was; delete terrain records the build created
+            // RU: земля: вернуть прежние TCData; удалить записи рельефа, созданные постройкой
             int restored = 0, dropped = 0, skipped = 0;
             int tcHash = TcPrefab().name.GetStableHashCode();
             foreach (string l in lines)
@@ -834,7 +885,9 @@ namespace P4CBuilder
                 string[] a = l.Split(' ');
                 ZDO tz = ZDOMan.instance.GetZDO(ParseId(a[2]));
                 if (tz == null) continue;
-                if (tz.GetPrefab() != tcHash) { skipped++; continue; } // a journal line may point only at a terrain record
+                // EN: a journal line may point only at a terrain record
+                // RU: строка журнала может указывать только на запись рельефа
+                if (tz.GetPrefab() != tcHash) { skipped++; continue; }
                 if (a[1] == "new" || a[3] == "-") { DestroyZdo(tz); dropped++; }
                 else { Claim(tz); tz.Set(ZDOVars.s_TCData, Convert.FromBase64String(a[3])); restored++; }
             }

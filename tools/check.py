@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""Repository checks that need no game files (run by CI).
+"""EN: Repository checks that need no game files (run by CI).
 
 - the version is the same in manifest.json, P4CBuilder.cs and P4CBuilder.csproj;
 - example plans: 5 columns, numbers where numbers belong;
 - docs/prefab-pivots.tsv: 4 columns, numbers in dy and drot;
 - example commands use only operations the plugin knows;
-- source and scripts are plain ASCII (English comments).
+- source and scripts have no characters other than ASCII, Russian letters and the "·" of the comments.
+RU: Проверки репозитория, которым не нужны файлы игры (запускает CI).
+
+- версия одинаковая в manifest.json, P4CBuilder.cs и P4CBuilder.csproj;
+- примеры планов: 5 столбцов, числа там, где должны быть числа;
+- docs/prefab-pivots.tsv: 4 столбца, числа в dy и drot;
+- в примерах команд только операции, которые знает плагин;
+- в исходнике и скриптах нет других символов, кроме ASCII, русских букв и "·" из комментариев.
 """
 import json
 import pathlib
@@ -74,8 +81,8 @@ for cmd in cmds:
 
 for path in [ROOT / "P4CBuilder.cs", ROOT / "P4CBuilder.csproj", ROOT / "build.sh", *ROOT.glob("tools/*")]:
     for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if re.search(r"[^\x00-\x7f]", line):
-            err(f"{path.relative_to(ROOT)}:{n}: non-ASCII character")
+        if re.search(r"[^\x00-\x7fА-Яа-яЁё·]", line):
+            err(f"{path.relative_to(ROOT)}:{n}: unexpected non-ASCII character")
 
 if errors:
     print("\n".join(errors))

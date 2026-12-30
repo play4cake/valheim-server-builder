@@ -1,4 +1,5 @@
-<!-- P4C Builder: build with build.sh (.NET SDK container); references = DLLs of your Valheim server copied into RefDir -->
+<!-- EN: P4C Builder: build with build.sh (.NET SDK container); references = DLLs of your Valheim server copied into RefDir
+     RU: P4C Builder: собирается через build.sh (контейнер .NET SDK); ссылки = DLL вашего сервера Valheim, скопированные в RefDir -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
